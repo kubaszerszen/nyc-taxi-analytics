@@ -41,6 +41,10 @@ raw parquet  ->  02_transform.py  ->  clean parquet  ->  03_load.py  ->  Postgre
 
 A star schema with one fact table and five dimensions (diagram: `schema.png`, source: `schema.dbml`).
 
+![Star schema of the NYC taxi database](schema.png)
+
+*The diagram was drawn from `schema.dbml` (written in [DBML](https://dbml.dbdiagram.io/docs/)).*
+
 | Table | Rows | Description |
 |---|---|---|
 | `fact_trips` | 4,304,995 | One row per trip: amounts, distance, passenger count and foreign keys |
