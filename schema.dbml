@@ -1,0 +1,72 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+Table fact_trips {
+  trip_id integer [pk]
+  VendorID integer
+  tpep_pickup_datetime integer
+  tpep_dropoff_datetime integer
+  passenger_count integer
+  trip_distance decimal(10, 2)
+  RatecodeID integer
+  store_and_fwd_flag varchar(1)
+  PULocationID integer
+  DOLocationID integer
+  payment_type integer
+  fare_amount decimal(10, 2)
+  extra decimal(10, 2)
+  mta_tax decimal(10, 2)
+  tip_amount decimal(10, 2)
+  tolls_amount decimal(10, 2)
+  improvement_surcharge decimal(10, 2)
+  total_amount decimal(10, 2)
+  congestion_surcharge decimal(10, 2)
+  Airport_fee decimal(10, 2)
+  cbd_congestion_fee decimal(10, 2)
+}
+Table dim_datetime{
+  datetime_id integer [pk]
+  full_datetime timestamp
+  date date
+  year integer
+  month integer
+  day integer
+  hour integer
+  minute integer
+  day_of_week integer
+  day_name varchar
+  is_weekend boolean
+}
+Ref: fact_trips.tpep_pickup_datetime > dim_datetime.datetime_id
+Ref: fact_trips.tpep_dropoff_datetime > dim_datetime.datetime_id
+
+Table dim_vendor{
+  VendorID integer [pk]
+  vendor_name varchar
+}
+Ref: fact_trips.VendorID > dim_vendor.VendorID
+
+Table dim_rate_code {
+  RateCodeID integer [pk]
+  rate_code_name varchar
+}
+Ref: fact_trips.RatecodeID > dim_rate_code.RateCodeID
+
+Table dim_payment {
+  payment_type integer [pk]
+  payment_type_name varchar
+}
+
+Ref: fact_trips.payment_type > dim_payment.payment_type
+
+Table dim_location {
+  LocationID integer [pk]
+  Borough varchar
+  Zone varchar
+  service_zone varchar
+}
+
+Ref: fact_trips.PULocationID > dim_location.LocationID
+Ref: fact_trips.DOLocationID > dim_location.LocationID
+
+
